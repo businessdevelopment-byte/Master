@@ -1,0 +1,40 @@
+import React, { useState, useEffect } from 'react';
+import PMSTable from '../../PMS/common/PMSTable';
+import { getInfData } from '../utils/influencerStorage';
+import { INFLUENCER_STORAGE_KEYS } from '../influencerConstants';
+
+const ReEditHistory = ({ filters }) => {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    setData(getInfData(INFLUENCER_STORAGE_KEYS.RE_EDIT_HISTORY));
+  }, []);
+
+  const columns = [
+    { header: 'Job Card Number', key: 'jobCardNumber' },
+    { header: 'Project Id', key: 'projectId' },
+    { header: 'Project Name', key: 'projectName' },
+    { header: 'Type', key: 'type' },
+    { header: 'Influencer Name', key: 'influencerName' },
+    { header: 'Re-edit Status', key: 'reEditStatus' },
+    { header: 'Video Link', key: 'videoLink' },
+    { header: 'Video File', key: 'videoFileUpload' },
+    { header: 'Assigned Editor', key: 'assignedEditor' },
+    { header: 'Re-edit Reason', key: 'reEditReason' },
+    { header: 'Editor Name', key: 'editorName' },
+    { header: 'Coordinator', key: 'projectCoordinatorName' },
+    { header: 'PC Email', key: 'pcEmail' },
+    { header: 'Remarks', key: 'remarks' },
+    { header: 'Priority', key: 'priority' },
+    { header: 'Status', key: 'status' },
+    { header: 'Created Date', key: 'createdDate' },
+    { header: 'Updated Date', key: 'updatedDate' },
+    { header: 'Completed By', key: 'completedBy' },
+  ];
+
+  return (
+    <PMSTable columns={columns} data={data} filters={filters} title="Re-Edit History" />
+  );
+};
+
+export default ReEditHistory;
