@@ -1,4 +1,6 @@
+import React, { useState, useEffect } from 'react';
 import { Hash, Folder, Tag, Mic, Lightbulb, Link2, User, Mail, AlertCircle, MessageSquare } from 'lucide-react';
+import PMSModal from '../../PMS/common/PMSModal';
 
 const JobCardsForm = ({ isOpen, onClose, rowData, onSave }) => {
   const [formData, setFormData] = useState({

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, User, Calendar } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, User, Calendar, Settings } from 'lucide-react';
 
 const PMSTable = ({ columns, data, onAction, actionLabel, actionIcon: ActionIcon, filters }) => {
   const [currentPage, setCurrentPage] = useState(1);

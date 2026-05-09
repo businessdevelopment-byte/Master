@@ -1,4 +1,6 @@
+import React, { useState, useEffect } from 'react';
 import { CheckCircle2, User, Star, MessageSquare, Link2, FileText, AlertCircle } from 'lucide-react';
+import PMSModal from '../../PMS/common/PMSModal';
 
 const ReQCForm = ({ isOpen, onClose, rowData, onSave }) => {
   const [formData, setFormData] = useState({
