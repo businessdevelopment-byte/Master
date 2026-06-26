@@ -1,11 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  CreditCard, 
-  Workflow, 
-  Megaphone, 
-  Clock, 
-  CheckCircle2, 
+import {
+  CreditCard,
+  Workflow,
+  Megaphone,
+  Clock,
+  CheckCircle2,
   AlertCircle,
   TrendingUp,
   User,
@@ -13,13 +13,19 @@ import {
   LayoutDashboard,
   LayoutGrid,
   Calendar,
-  ChevronDown
+  ChevronDown,
+  BarChart2,
+  ListChecks,
+  Users2
 } from 'lucide-react';
 
 const SYSTEMS = {
   OTP: 'Order To Payment',
   PMS: 'PMS Flow',
-  INF: 'Political'
+  INF: 'Political',
+  MIS: 'MIS',
+  VSNAP: 'vSnap',
+  HR: 'HR'
 };
 
 const STAGE_DATA = {
@@ -69,7 +75,38 @@ const STAGE_DATA = {
     { name: 'Get Video', planned: 28, complete: 25, pending: 3, overdue: 1, time: '2h', person: 'Sachin T.' },
     { name: 'Delivery', planned: 25, complete: 24, pending: 1, overdue: 1, time: '1h', person: 'Rahul Dravid' },
     { name: 'Document', planned: 24, complete: 20, pending: 4, overdue: 2, time: '4h', person: 'Sourav Ganguly' },
-  ]
+  ],
+  MIS: [
+    { name: 'Dashboard Overview',    planned: 60, complete: 58, pending: 2, overdue: 0, time: '1h',  person: 'Amit Sharma' },
+    { name: 'History Commitment',    planned: 55, complete: 50, pending: 5, overdue: 2, time: '2h',  person: 'Priya Rai' },
+    { name: 'Performance Report',    planned: 50, complete: 44, pending: 6, overdue: 3, time: '4h',  person: 'Rahul Verma' },
+    { name: 'Sales Report',          planned: 45, complete: 40, pending: 5, overdue: 1, time: '3h',  person: 'Suresh Kumar' },
+    { name: 'Operational Report',    planned: 40, complete: 36, pending: 4, overdue: 2, time: '2h',  person: 'Anjali Gupta' },
+    { name: 'Financial Summary',     planned: 35, complete: 30, pending: 5, overdue: 2, time: '6h',  person: 'Neha Singh' },
+  ],
+  VSNAP: [
+    { name: 'Quick Task',    planned: 90, complete: 85, pending: 5, overdue: 1, time: '30m', person: 'Vikram Singh' },
+    { name: 'Assign Task',   planned: 80, complete: 72, pending: 8, overdue: 2, time: '1h',  person: 'Ravi Kumar' },
+    { name: 'Delegation',    planned: 70, complete: 60, pending: 10, overdue: 3, time: '2h',  person: 'Pooja Jha' },
+    { name: 'Checklist',     planned: 120, complete: 110, pending: 10, overdue: 4, time: '4h',  person: 'Sameer Sen' },
+    { name: 'Calendar',      planned: 50, complete: 48, pending: 2, overdue: 0, time: '1h',  person: 'Aditi Rao' },
+    { name: 'License',       planned: 30, complete: 28, pending: 2, overdue: 1, time: '2h',  person: 'Karan Mehra' },
+    { name: 'Training Video', planned: 25, complete: 20, pending: 5, overdue: 2, time: '3h',  person: 'Sonia Singh' },
+  ],
+  HR: [
+    { name: 'Employee Management', planned: 100, complete: 95, pending: 5,  overdue: 1, time: '3h',  person: 'Deepak Jha' },
+    { name: 'Indent',              planned: 40,  complete: 35, pending: 5,  overdue: 2, time: '2h',  person: 'Sneha Kapur' },
+    { name: 'Find Enquiry',        planned: 60,  complete: 55, pending: 5,  overdue: 1, time: '1h',  person: 'Vikrant Roy' },
+    { name: 'Call Tracker',        planned: 80,  complete: 70, pending: 10, overdue: 4, time: '4h',  person: 'Megha Kapoor' },
+    { name: 'After Joining Work',  planned: 35,  complete: 30, pending: 5,  overdue: 2, time: '6h',  person: 'Ishan Sharma' },
+    { name: 'Leaving',             planned: 20,  complete: 18, pending: 2,  overdue: 1, time: '2h',  person: 'Virat Kohli' },
+    { name: 'After Leaving Work',  planned: 18,  complete: 15, pending: 3,  overdue: 1, time: '3h',  person: 'Rahul Dravid' },
+    { name: 'Leave Management',    planned: 90,  complete: 82, pending: 8,  overdue: 3, time: '2h',  person: 'Sachin T.' },
+    { name: 'Attendance',          planned: 110, complete: 105, pending: 5, overdue: 1, time: '1h',  person: 'Sourav Ganguly' },
+    { name: 'Attendance Daily',    planned: 110, complete: 108, pending: 2, overdue: 0, time: '30m', person: 'M.S. Dhoni' },
+    { name: 'Payroll',             planned: 70,  complete: 65, pending: 5,  overdue: 2, time: '8h',  person: 'Hardik Pandya' },
+    { name: 'MIS Report',          planned: 30,  complete: 28, pending: 2,  overdue: 1, time: '4h',  person: 'P.V. Sindhu' },
+  ],
 };
 
 export default function Dashboard() {
@@ -88,7 +125,7 @@ export default function Dashboard() {
 
   const dynamicData = useMemo(() => {
     const baseData = STAGE_DATA[activeSystem];
-    
+
     // Simulate data changes based on filters (Fixed multiple filter logic)
     let multiplier = 1;
     if (timeFilter === 'Today') multiplier *= 0.15;
@@ -118,35 +155,59 @@ export default function Dashboard() {
   }, [dynamicData]);
 
   const cards = [
-    { 
-      id: 'OTP', 
-      title: 'Order To Payment', 
-      icon: CreditCard, 
-      count: '450+', 
+    {
+      id: 'OTP',
+      title: 'Order To Payment',
+      icon: CreditCard,
+      count: '450+',
       trend: '+12%',
       path: '/order-received'
     },
-    { 
-      id: 'PMS', 
-      title: 'PMS Flow', 
-      icon: Workflow, 
-      count: '320+', 
+    {
+      id: 'PMS',
+      title: 'PMS Flow',
+      icon: Workflow,
+      count: '320+',
       trend: '+8%',
       path: '/pms/sales-team'
     },
-    { 
-      id: 'INF', 
-      title: 'Political', 
-      icon: Megaphone, 
-      count: '180+', 
+    {
+      id: 'INF',
+      title: 'Political',
+      icon: Megaphone,
+      count: '180+',
       trend: '+15%',
       path: '/political/job-cards'
     }
   ];
 
+  const externalCards = [
+    {
+      title: 'MIS',
+      icon: BarChart2,
+      count: '240+',
+      trend: '+10%',
+      path: '/mis/dashboard',
+    },
+    {
+      title: 'vSnap',
+      icon: ListChecks,
+      count: '180+',
+      trend: '+6%',
+      path: '/vsnap/dashboard',
+    },
+    {
+      title: 'HR',
+      icon: Users2,
+      count: '15+',
+      trend: '+12%',
+      path: '/hr/dashboard',
+    },
+  ];
+
   return (
     <div className="flex flex-col min-h-full bg-gray-50 p-4 md:p-6 space-y-6 pb-20 overflow-y-auto">
-      
+
       {/* Global Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col">
@@ -167,10 +228,11 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Top Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* All Module Cards - Single Row */}
+      <div className="flex gap-6">
+      <div className="grid grid-cols-3 gap-6 flex-[3]">
         {cards.map((card) => (
-          <div 
+          <div
             key={card.id}
             onClick={() => setActiveSystem(card.id)}
             className={`bg-white rounded-xl p-6 border transition-all cursor-pointer group hover:shadow-md ${
@@ -185,13 +247,13 @@ export default function Dashboard() {
                 <TrendingUp size={12} /> {card.trend}
               </div>
             </div>
-            
+
             <div className="flex justify-between items-end">
               <div>
                 <p className="text-sm font-medium text-gray-500 mb-1">{card.title}</p>
                 <h3 className="text-3xl font-bold text-gray-900">{card.count}</h3>
               </div>
-              
+
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -204,6 +266,39 @@ export default function Dashboard() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* MIS, vSnap & HR Entry Cards */}
+      <div className="grid grid-cols-3 gap-6 flex-[3]">
+        {externalCards.map((card) => (
+          <div
+            key={card.title}
+            onClick={() => navigate(card.path)}
+            className="bg-white rounded-xl p-6 border border-gray-200 transition-all cursor-pointer group hover:shadow-md"
+          >
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 bg-sky-50 text-sky-600 rounded-xl shadow-sm group-hover:scale-110 transition-transform">
+                <card.icon size={24} />
+              </div>
+              <div className="flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
+                <TrendingUp size={12} /> {card.trend}
+              </div>
+            </div>
+            <div className="flex justify-between items-end">
+              <div>
+                <p className="text-sm font-medium text-gray-500 mb-1">{card.title}</p>
+                <h3 className="text-3xl font-bold text-gray-900">{card.count}</h3>
+              </div>
+              <button
+                onClick={(e) => { e.stopPropagation(); navigate(card.path); }}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-600 text-white text-xs font-bold rounded-lg hover:bg-sky-700 transition-colors shadow-sm active:scale-95"
+              >
+                Enter System <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
       </div>
 
       {/* Unified Metrics Header & Stats */}
@@ -266,18 +361,21 @@ export default function Dashboard() {
             </button>
           </div>
 
-          <div className="flex items-center bg-gray-100 p-1 rounded-xl">
+          <div className="flex items-center bg-gray-100 p-1 rounded-xl flex-wrap gap-0.5">
             {[
-              { id: 'OTP', label: 'Order' },
-              { id: 'PMS', label: 'PMS' },
-              { id: 'INF', label: 'Influencer' }
+              { id: 'OTP',   label: 'Order' },
+              { id: 'PMS',   label: 'PMS' },
+              { id: 'INF',   label: 'Influencer' },
+              { id: 'MIS',   label: 'MIS' },
+              { id: 'VSNAP', label: 'vSnap' },
+              { id: 'HR',    label: 'HR' },
             ].map((sys) => (
               <button
                 key={sys.id}
                 onClick={() => setActiveSystem(sys.id)}
-                className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${
-                  activeSystem === sys.id 
-                    ? 'bg-white text-sky-600 shadow-sm' 
+                className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                  activeSystem === sys.id
+                    ? 'bg-white text-sky-600 shadow-sm'
                     : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
@@ -296,7 +394,7 @@ export default function Dashboard() {
                 <th className="px-6 py-3 text-sm font-semibold text-gray-900">Planned</th>
                 <th className="px-6 py-3 text-sm font-semibold text-gray-900">Complete</th>
                 <th className="px-6 py-3 text-sm font-semibold text-gray-900">Pending</th>
-                <th className="px-6 py-3 text-sm font-semibold text-gray-900 text-rose-600">Overdue</th>
+                <th className="px-6 py-3 text-sm font-semibold text-rose-600">Overdue</th>
                 <th className="px-6 py-3 text-sm font-semibold text-gray-900">Delays</th>
                 <th className="px-6 py-3 text-sm font-semibold text-gray-900">Responsible</th>
               </tr>

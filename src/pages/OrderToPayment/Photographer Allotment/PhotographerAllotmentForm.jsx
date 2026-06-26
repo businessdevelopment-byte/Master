@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Save, User, Phone, MessageSquare, CheckCircle2, AlertCircle } from 'lucide-react';
-import SearchableSelect from '../../../components/SearchableSelect';
+import SearchableSelect from '../../../components/common/SearchableSelect';
 
 const photographers = [
   { name: 'John Doe', phone: '9998887771' },

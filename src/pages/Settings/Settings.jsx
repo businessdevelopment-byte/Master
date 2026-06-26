@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Trash2, Edit2, Plus, Shield, Check, X, Layout, Users, Lock, User as UserIcon, Mail, Fingerprint } from 'lucide-react';
-import { getUsers, saveUsers } from '../utils/storageManager';
+import { getUsers, saveUsers } from '../../utils/storageManager';
 
 const SYSTEM_PAGES = [
   {
@@ -299,8 +299,8 @@ export default function Settings() {
                   <p className="text-xs text-gray-500">Configure permissions for {editingUser.name}</p>
                 </div>
               </div>
-              <button 
-                onClick={() => setEditingUserId(null)} 
+              <button
+                onClick={() => setEditingUserId(null)}
                 className="p-2 hover:bg-gray-100 rounded-xl text-gray-400 transition-colors"
               >
                 <X size={20} />
@@ -348,7 +348,7 @@ export default function Settings() {
                       <div key={category.category} className="space-y-4">
                         <div className="flex items-center justify-between border-b border-gray-100 pb-2">
                           <h4 className="text-sm font-bold text-gray-800">{category.category}</h4>
-                          <button 
+                          <button
                             onClick={() => {
                               const allIds = category.pages.map(p => p.id);
                               const current = editingUser.accessPages || [];
@@ -424,8 +424,8 @@ export default function Settings() {
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-gray-200 overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white">
               <h2 className="text-xl font-bold text-gray-900">Create New Account</h2>
-              <button 
-                onClick={() => setShowAddModal(false)} 
+              <button
+                onClick={() => setShowAddModal(false)}
                 className="p-2 hover:bg-gray-100 rounded-xl text-gray-400 transition-colors"
               >
                 <X size={20} />

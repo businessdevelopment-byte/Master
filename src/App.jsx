@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import Layout from './components/Layout';
-import Login from './pages/Login';
-import Settings from './pages/Settings';
-import Dashboard from './pages/Dashboard';
-import ProtectedRoute from './components/ProtectedRoute';
+import Layout from './components/layout/Layout';
+import Login from './pages/Login/Login';
+import Settings from './pages/Settings/Settings';
+import Dashboard from './pages/Dashboard/Dashboard';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import OrderReceive from './pages/OrderToPayment/Order Received/OrderReceive';
 import AssignMember from './pages/OrderToPayment/Assign/AssignMember';
 import ReConfirmation from './pages/OrderToPayment/Re-Confirmation/Re-Confirmation';
@@ -55,6 +55,41 @@ import {
   DeliveryPosting,
   DocumentOfPost
 } from './pages/Political';
+
+// MIS
+import MISDashboard from './pages/MIS/Dashboard';
+import HistoryCommitment from './pages/MIS/HistoryCommitment';
+
+// vSnap
+import VSnapDashboard from './pages/vSnap/Dashboard';
+import VSnapChecklist from './pages/vSnap/Checklist';
+import VSnapDelegation from './pages/vSnap/Delegation';
+import VSnapQuickTask from './pages/vSnap/QuickTask';
+import VSnapSettings from './pages/vSnap/Settings';
+import VSnapAssignTask from './pages/vSnap/AssignTask';
+import VSnapCalendar from './pages/vSnap/Calendar';
+import VSnapLicense from './pages/vSnap/License';
+import VSnapTrainingVideo from './pages/vSnap/TrainingVideo';
+
+// HR
+import HRDashboard from './pages/HR/Dashboard';
+import HREmployee from './pages/HR/Employee';
+import HRIndent from './pages/HR/Indent';
+import HRFindEnquiry from './pages/HR/FindEnquiry';
+import HRCallTracker from './pages/HR/CallTracker';
+import HRAfterJoiningWork from './pages/HR/AfterJoiningWork';
+import HRLeaving from './pages/HR/Leaving';
+import HRAfterLeavingWork from './pages/HR/AfterLeavingWork';
+import HRLeaveManagement from './pages/HR/LeaveManagement';
+import HRAttendance from './pages/HR/Attendance';
+import HRAttendanceDaily from './pages/HR/AttendanceDaily';
+import HRPayroll from './pages/HR/Payroll';
+import HRMisReport from './pages/HR/MisReport';
+import HRMyProfile from './pages/HR/MyProfile';
+import HRMyAttendance from './pages/HR/MyAttendance';
+import HRLeaveRequest from './pages/HR/LeaveRequest';
+import HRMySalary from './pages/HR/MySalary';
+import HRCompanyCalendar from './pages/HR/CompanyCalendar';
 
 
 
@@ -126,6 +161,41 @@ function App() {
             <Route path="political/video-check" element={<InfluencerVideoCheck />} />
             <Route path="political/delivery-posting" element={<DeliveryPosting />} />
             <Route path="political/document-post" element={<DocumentOfPost />} />
+
+            {/* MIS Routes */}
+            <Route path="mis/dashboard" element={<MISDashboard />} />
+            <Route path="mis/history" element={<HistoryCommitment />} />
+
+            {/* vSnap Routes */}
+            <Route path="vsnap/dashboard" element={<VSnapDashboard />} />
+            <Route path="vsnap/quick-task" element={<VSnapQuickTask />} />
+            <Route path="vsnap/assign-task" element={<VSnapAssignTask />} />
+            <Route path="vsnap/delegation" element={<VSnapDelegation />} />
+            <Route path="vsnap/checklist" element={<VSnapChecklist />} />
+            <Route path="vsnap/calendar" element={<VSnapCalendar />} />
+            <Route path="vsnap/license" element={<VSnapLicense />} />
+            <Route path="vsnap/training-video" element={<VSnapTrainingVideo />} />
+            <Route path="vsnap/settings" element={<VSnapSettings />} />
+
+            {/* HR Routes */}
+            <Route path="hr/dashboard" element={<HRDashboard />} />
+            <Route path="hr/employee" element={<HREmployee />} />
+            <Route path="hr/indent" element={<HRIndent />} />
+            <Route path="hr/find-enquiry" element={<HRFindEnquiry />} />
+            <Route path="hr/call-tracker" element={<HRCallTracker />} />
+            <Route path="hr/after-joining" element={<HRAfterJoiningWork />} />
+            <Route path="hr/leaving" element={<HRLeaving />} />
+            <Route path="hr/after-leaving" element={<HRAfterLeavingWork />} />
+            <Route path="hr/leave-management" element={<HRLeaveManagement />} />
+            <Route path="hr/attendance" element={<HRAttendance />} />
+            <Route path="hr/attendance-daily" element={<HRAttendanceDaily />} />
+            <Route path="hr/payroll" element={<HRPayroll />} />
+            <Route path="hr/mis-report" element={<HRMisReport />} />
+            <Route path="hr/my-profile" element={<HRMyProfile />} />
+            <Route path="hr/my-attendance" element={<HRMyAttendance />} />
+            <Route path="hr/leave-request" element={<HRLeaveRequest />} />
+            <Route path="hr/my-salary" element={<HRMySalary />} />
+            <Route path="hr/company-calendar" element={<HRCompanyCalendar />} />
           </Route>
 
 

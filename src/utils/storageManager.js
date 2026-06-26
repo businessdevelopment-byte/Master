@@ -11,9 +11,11 @@ const STORAGE_KEYS = {
 
 // Initialize default data
 const DEFAULT_USERS = [
-  { id: 'admin', name: 'Admin User', password: 'admin123', role: 'ADMIN', accessPages: [] },
-  { id: 'user', name: 'Employee 1', password: 'user123', role: 'USER', accessPages: [] },
-  { id: 'user2', name: 'Employee 2', password: 'user123', role: 'USER', accessPages: [] }
+  { id: 'admin', name: 'Admin User', password: 'admin123', role: 'admin', accessPages: [] },
+  { id: 'superadmin', name: 'Super Admin', password: 'super123', role: 'superadmin', accessPages: [] },
+  { id: 'hod', name: 'HOD User', password: 'hod123', role: 'hod', accessPages: [] },
+  { id: 'user', name: 'Employee 1', password: 'user123', role: 'user', accessPages: [] },
+  { id: 'user2', name: 'Employee 2', password: 'user123', role: 'user', accessPages: [] }
 ];
 
 const DEFAULT_SETTINGS = {

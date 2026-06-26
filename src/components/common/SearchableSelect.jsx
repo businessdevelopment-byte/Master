@@ -17,13 +17,13 @@ export default function SearchableSelect({ value, onChange, options, placeholder
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const filteredOptions = options.filter(opt => 
+  const filteredOptions = options.filter(opt =>
     opt.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
     <div ref={wrapperRef} className={`relative w-full flex-shrink-0 ${disabled ? 'opacity-60 cursor-not-allowed' : ''}`}>
-      <div 
+      <div
         className={`flex items-center justify-between w-full bg-white border border-gray-300 rounded-lg px-2 py-0.5 h-[30px] transition-colors ${disabled ? 'bg-gray-50' : 'cursor-pointer focus-within:border-sky-500'}`}
         onClick={() => !disabled && setIsOpen(!isOpen)}
       >
@@ -32,9 +32,9 @@ export default function SearchableSelect({ value, onChange, options, placeholder
         </span>
         <div className="flex items-center gap-1">
           {value && (
-            <X 
-              size={11} 
-              className="text-gray-400 hover:text-gray-600 cursor-pointer" 
+            <X
+              size={11}
+              className="text-gray-400 hover:text-gray-600 cursor-pointer"
               onClick={(e) => {
                 e.stopPropagation();
                 onChange('');
@@ -62,7 +62,7 @@ export default function SearchableSelect({ value, onChange, options, placeholder
             </div>
           </div>
           <div className="overflow-y-auto min-h-0 relative">
-            <div 
+            <div
               className={`px-2 py-1.5 text-[10px] md:text-xs hover:bg-gray-50 cursor-pointer border-b border-gray-50 ${!value ? 'bg-sky-50/50 text-sky-700 font-medium' : 'text-gray-600'}`}
               onClick={() => {
                 onChange('');

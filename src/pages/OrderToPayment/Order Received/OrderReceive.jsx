@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Filter, ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
-import SearchableSelect from '../../../components/SearchableSelect';
+import SearchableSelect from '../../../components/common/SearchableSelect';
 
 const dummyPocs = [
   { name: 'Amrit Kaushal', phone: '7004600473' },

@@ -35,10 +35,28 @@ import {
   Mic,
   PlaySquare,
   CreditCard,
-  History
+  History,
+  ListChecks,
+  ArrowRightLeft,
+  BarChart2,
+  Calendar,
+  Target,
+  Zap,
+  ClipboardCheck,
+  KeyRound,
+  Video,
+  UserX,
+  UserMinus,
+  BookPlus,
+  BadgeDollarSign,
+  AlarmClockCheck,
+  Phone,
+  DollarSign,
+  Clock,
+  Book
 } from 'lucide-react';
 
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from '../../store/authStore';
 
 const Sidebar = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
@@ -47,11 +65,14 @@ const Sidebar = ({ isOpen, onClose }) => {
   const [isPMSOpen, setIsPMSOpen] = useState(false);
   const [isPoliticalOpen, setIsPoliticalOpen] = useState(false);
   const [isOrderOpen, setIsOrderOpen] = useState(false);
+  const [isMISOpen, setIsMISOpen] = useState(false);
+  const [isVSnapOpen, setIsVSnapOpen] = useState(false);
+  const [isHROpen, setIsHROpen] = useState(false);
 
   // Sync open states with current path
   useEffect(() => {
-    if (location.pathname.includes('order-received') || 
-        location.pathname.includes('assign-member') || 
+    if (location.pathname.includes('order-received') ||
+        location.pathname.includes('assign-member') ||
         location.pathname.includes('re-confirmation') ||
         location.pathname.includes('photographer-') ||
         location.pathname.includes('final-photographer') ||
@@ -64,6 +85,9 @@ const Sidebar = ({ isOpen, onClose }) => {
     }
     if (location.pathname.includes('/pms/')) setIsPMSOpen(true);
     if (location.pathname.includes('/political/')) setIsPoliticalOpen(true);
+    if (location.pathname.startsWith('/mis/')) setIsMISOpen(true);
+    if (location.pathname.startsWith('/vsnap/')) setIsVSnapOpen(true);
+    if (location.pathname.startsWith('/hr/')) setIsHROpen(true);
   }, [location.pathname]);
 
   const handleLogout = () => {
@@ -138,13 +162,61 @@ const Sidebar = ({ isOpen, onClose }) => {
         { path: '/political/document-post', icon: FileText, label: 'Document' },
       ]
     },
+    {
+      label: 'MIS',
+      icon: BarChart2,
+      isNested: true,
+      publicAccess: true,
+      state: [isMISOpen, setIsMISOpen],
+      subItems: [
+        { path: '/mis/dashboard', icon: Database, label: 'Dashboard' },
+        { path: '/mis/history', icon: History, label: 'History Commitment' },
+      ]
+    },
+    {
+      label: 'vSnap',
+      icon: ListChecks,
+      isNested: true,
+      publicAccess: true,
+      state: [isVSnapOpen, setIsVSnapOpen],
+      subItems: [
+        { path: '/vsnap/dashboard', icon: Database, label: 'Dashboard' },
+        { path: '/vsnap/quick-task', icon: Zap, label: 'Quick Task Checklist' },
+        { path: '/vsnap/assign-task', icon: ClipboardCheck, label: 'Assign Task' },
+        { path: '/vsnap/delegation', icon: ArrowRightLeft, label: 'Delegation' },
+        { path: '/vsnap/checklist', icon: CheckCircle, label: 'Checklist' },
+        { path: '/vsnap/calendar', icon: Calendar, label: 'Calendar' },
+        { path: '/vsnap/license', icon: KeyRound, label: 'License' },
+        { path: '/vsnap/training-video', icon: Video, label: 'Training Video' },
+      ]
+    },
+    {
+      label: 'HR',
+      icon: UsersIcon,
+      isNested: true,
+      publicAccess: true,
+      state: [isHROpen, setIsHROpen],
+      subItems: [
+        { path: '/hr/dashboard', icon: Database, label: 'Dashboard' },
+        { path: '/hr/indent', icon: FileText, label: 'Indent' },
+        { path: '/hr/find-enquiry', icon: Search, label: 'Find Enquiry' },
+        { path: '/hr/call-tracker', icon: Phone, label: 'Call Tracker' },
+        { path: '/hr/after-joining', icon: UserCheck, label: 'After Joining Work' },
+        { path: '/hr/leaving', icon: UserX, label: 'Leaving' },
+        { path: '/hr/after-leaving', icon: UserMinus, label: 'After Leaving Work' },
+        { path: '/hr/employee', icon: Users, label: 'Employee' },
+      ]
+    },
     { path: '/settings', icon: Settings, label: 'Settings', adminOnly: true },
   ];
+
+  const userRole = user?.role?.toLowerCase();
+  const isAdminUser = userRole === 'admin' || userRole === 'superadmin';
 
   const filteredMenuItems = menuConfig
     .map(item => {
       // Admin-only items (like Settings)
-      if (item.adminOnly && user?.role !== 'ADMIN') return false;
+      if (item.adminOnly && !isAdminUser) return false;
 
       const isDashboardPath = location.pathname === '/dashboard' || location.pathname === '/';
 
@@ -164,7 +236,8 @@ const Sidebar = ({ isOpen, onClose }) => {
         if (!isActiveSystem) return false;
 
         // Force the active system to be open and visible
-        if (user?.role === 'ADMIN') return { ...item, isOpen: true };
+        if (isAdminUser) return { ...item, isOpen: true };
+        if (item.publicAccess) return { ...item, isOpen: true };
 
         const accessibleSubItems = item.subItems.filter(sub => {
           const pageId = sub.path.startsWith('/') ? sub.path.substring(1) : sub.path;

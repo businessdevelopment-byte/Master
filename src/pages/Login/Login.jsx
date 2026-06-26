@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Lock, Eye, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { useAuthStore } from '../store/authStore';
-import { getUsers } from '../utils/storageManager';
+import { useAuthStore } from '../../store/authStore';
+import { getUsers } from '../../utils/storageManager';
 
 
 const Login = () => {
@@ -60,7 +60,7 @@ const Login = () => {
       {/* Center Content */}
       <div className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 space-y-6">
-          
+
           {/* Title Section */}
           <div className="flex flex-col items-center space-y-6">
             <div className="text-center space-y-2">

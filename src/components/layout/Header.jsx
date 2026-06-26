@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Search, User, Menu, Settings, ChevronRight, LogOut, Users, LayoutDashboard } from 'lucide-react';
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from '../../store/authStore';
 
 const Header = ({ onMenuClick, user, showMenuButton }) => {
   const location = useLocation();
@@ -57,6 +57,20 @@ const Header = ({ onMenuClick, user, showMenuButton }) => {
       '/political/video-check': 'Political: Get Video',
       '/political/delivery-posting': 'Political: Delivery',
       '/political/document-post': 'Political: Document',
+      '/mis/dashboard': 'MIS: Dashboard',
+      '/mis/history': 'MIS: History Commitment',
+      '/mis/kpi-kra': 'MIS: KPI / KRA',
+      '/mis/today-tasks': 'MIS: Today\'s Tasks',
+      '/mis/pending-tasks': 'MIS: Pending Tasks',
+      '/vsnap/dashboard': 'vSnap: Dashboard',
+      '/vsnap/quick-task': 'vSnap: Quick Task Checklist',
+      '/vsnap/assign-task': 'vSnap: Assign Task',
+      '/vsnap/delegation': 'vSnap: Delegation',
+      '/vsnap/checklist': 'vSnap: Checklist',
+      '/vsnap/calendar': 'vSnap: Calendar',
+      '/vsnap/license': 'vSnap: License',
+      '/vsnap/training-video': 'vSnap: Training Video',
+      '/vsnap/settings': 'vSnap: Settings',
       '/settings': 'Settings',
       '/dashboard': 'Dashboard'
     };
@@ -68,7 +82,7 @@ const Header = ({ onMenuClick, user, showMenuButton }) => {
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-sky-200 shadow-sm">
       <div className="flex justify-between items-center h-16 px-4 sm:px-6 lg:px-8">
-        
+
         {/* Left Section */}
         <div className="flex items-center gap-4 flex-1">
           {showMenuButton && (
@@ -99,21 +113,21 @@ const Header = ({ onMenuClick, user, showMenuButton }) => {
         {/* Right Section */}
         <div className="flex items-center gap-2 sm:gap-6">
           <div className="flex items-center gap-1">
-            <button 
+            <button
               onClick={() => navigate('/dashboard')}
               className="p-2 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition-all"
               title="Dashboard"
             >
               <LayoutDashboard size={20} />
             </button>
-            <button 
+            <button
               onClick={() => navigate('/settings')}
               className="p-2 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-xl transition-all"
               title="Settings"
             >
               <Settings size={20} />
             </button>
-            <button 
+            <button
               onClick={handleLogout}
               className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
               title="Logout"
@@ -131,7 +145,7 @@ const Header = ({ onMenuClick, user, showMenuButton }) => {
                 {user?.name || 'Admin User'}
               </p>
               <p className="text-[10px] uppercase font-bold text-sky-600">
-                {user?.role === 'ADMIN' ? 'ADMINISTRATOR' : 'STAFF'}
+                {['admin', 'superadmin', 'ADMIN'].includes(user?.role) ? 'ADMINISTRATOR' : user?.role?.toLowerCase() === 'hod' ? 'HOD' : 'STAFF'}
               </p>
             </div>
             <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center group-hover:bg-sky-100 transition-all border border-transparent group-hover:border-sky-200">

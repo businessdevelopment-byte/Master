@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Search, ChevronLeft, ChevronRight, Calendar, Filter, Save, Users as UsersIcon } from 'lucide-react';
-import SearchableSelect from '../../../components/SearchableSelect';
+import SearchableSelect from '../../../components/common/SearchableSelect';
 
 const assignMembers = [
   { name: 'Amit Kumar', email: 'amit.k@example.com', phone: '9876543201' },
